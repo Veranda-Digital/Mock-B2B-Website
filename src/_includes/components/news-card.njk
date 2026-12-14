@@ -1,0 +1,30 @@
+{#
+  News story card, used by the newsroom grid and the "keep reading" row.
+  article: an Eleventy collection item. newsroom: the newsroom.json data (macros can't see page data).
+  Wrap the call in an <li> — the grid and the filter script expect list items.
+  Usage: {% from "components/news-card.njk" import newsCard %} <li class="news-item" ...>{{ newsCard(article, newsroom) }}</li>
+#}
+{% from "components/icon.njk" import icon %}
+
+{% macro newsCard(article, newsroom) -%}
+{%- set type = article.data.newsType or "News" -%}
+{%- set color = newsroom.typeColors[type] or newsroom.defaultColor -%}
+<a class="news-card" href="{{ article.url }}">
+  <div class="news-card__media">
+    <img src="{{ article.data.heroImage }}" alt="" width="1200" height="750" loading="lazy"{% if article.data.imagePosition %} style="object-position: {{ article.data.imagePosition }}"{% endif %}>
+  </div>
+  <div class="news-card__body">
+    <div class="news-card__meta">
+      <span class="tag tag--sm tag--{{ color }}">{{ type }}</span>
+      <time class="news-card__date" datetime="{{ article.date | isoDate }}">{{ article.date | shortDate }}</time>
+      <span class="news-card__flag">Latest</span>
+    </div>
+    <h3 class="news-card__title">{{ article.data.title }}</h3>
+    <p class="news-card__desc">{{ article.data.description }}</p>
+    <span class="news-card__more">
+      <span>{{ newsroom.readMore }}</span>
+      <span class="news-card__chip">{{ icon("arrow-right", 14, 2) }}</span>
+    </span>
+  </div>
+</a>
+{%- endmacro %}

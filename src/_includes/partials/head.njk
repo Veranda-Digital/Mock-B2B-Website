@@ -1,18 +1,18 @@
-{%- set pageTitle = title or site.title -%}
+{%- set pageTitle = seoTitle or title or site.title -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ description or site.description }}">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ ogType or 'website' }}">
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ description or site.description }}">
-<meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ pageTitle }}">
 <meta name="twitter:description" content="{{ description or site.description }}">
-<meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">
+<meta name="twitter:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
 
 <link rel="icon" href="/assets/images/favicon-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/assets/images/favicon-dark.svg" media="(prefers-color-scheme: dark)">

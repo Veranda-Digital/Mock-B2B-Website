@@ -13,5 +13,5 @@ sections:
 {% for section in sections %}
 {% include "sections/team/" + section + ".njk" %}
 {% endfor %}
-{%- set cta = team.cta %}
+{%- set cta = partnerCta %}
 {% include "sections/home/get-started.njk" %}

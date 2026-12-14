@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/button.njk" import button %}
+{%- set type = newsType or "News" -%}
+{%- set color = newsroom.typeColors[type] or newsroom.defaultColor -%}
+<article class="article">
+  <header class="article-hero">
+    <div class="container">
+      <div class="article-hero__card">
+        <div class="article-hero__media" aria-hidden="true">
+          <img src="{{ heroImage }}" alt="" width="1800" height="1200" style="object-position: {{ heroPosition or imagePosition or 'center' }}">
+        </div>
+        <div class="article-hero__text">
+          <a class="article-hero__back" href="/news/">
+            <span class="article-hero__back-icon">{{ icon("arrow-right", 14, 2) }}</span>
+            {{ newsroom.backLabel }}
+          </a>
+          <div class="article-hero__meta">
+            <span class="tag tag--sm tag--{{ color }}">{{ type }}</span>
+            <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>
+            <span class="article-hero__dot" aria-hidden="true"></span>
+            <span>{{ content | readingTime }} min read</span>
+          </div>
+          {%- if dateline %}<p class="article-hero__dateline">{{ dateline }}</p>{% endif %}
+          <h1 class="article-hero__title">{{ title }}</h1>
+          <p class="article-hero__lede">{{ description }}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-body">
+    <div class="container">
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+      <footer class="article-end">
+        <p class="article-end__date">{{ type }} &middot; {{ page.date | longDate }}</p>
+        {{ button(newsroom.backLabel, "/news/", "arrow") }}
+      </footer>
+    </div>
+  </div>
+</article>
+
+
+{%- set cta = partnerCta %}
+{% include "sections/home/get-started.njk" %}

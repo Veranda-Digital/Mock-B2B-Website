@@ -1,0 +1,29 @@
+{% from "components/news-card.njk" import newsCard %}
+{%- set articles = collections.publishedNews -%}
+<section class="news-list" id="stories">
+  <div class="container">
+    <div class="news-list__bar" data-reveal>
+      <div class="news-filter" role="group" aria-label="Filter stories by type" data-news-filter>
+        <button class="news-filter__btn is-active" type="button" data-filter="all" aria-pressed="true">
+          <span>{{ newsroom.allLabel }}</span>
+          <span class="news-filter__count">{{ articles.length if articles.length > 9 else "0" + articles.length }}</span>
+        </button>
+        {%- for type in collections.newsTypes %}
+        <button class="news-filter__btn" type="button" data-filter="{{ type.name }}" aria-pressed="false">
+          <span>{{ type.name }}</span>
+          <span class="news-filter__count">{{ type.count if type.count > 9 else "0" + type.count }}</span>
+        </button>
+        {%- endfor %}
+      </div>
+      <p class="news-list__status" aria-live="polite" data-news-status></p>
+    </div>
+
+    <ul class="news-grid" data-news-grid>
+      {%- for article in articles %}
+      <li class="news-item{% if loop.first %} news-item--featured{% endif %}" data-news-type="{{ article.data.newsType or 'News' }}" data-reveal>
+        {{ newsCard(article, newsroom) }}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

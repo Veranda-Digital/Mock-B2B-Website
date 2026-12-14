@@ -10,7 +10,8 @@
     </a>
     <nav class="site-header__nav" aria-label="Primary">
       {%- for item in navigation.primary %}
-      <a class="site-header__link{% if page.url == item.href %} is-current{% endif %}" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- set current = page.url == item.href or (item.href != "/" and page.url and page.url.startsWith(item.href)) %}
+      <a class="site-header__link{% if current %} is-current{% endif %}" href="{{ item.href }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
       {{ button(cta.label, cta.href, "primary") }}
       <button class="site-header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -23,7 +24,8 @@
     <div class="container">
       <div class="site-header__menu-card">
       {%- for item in navigation.primary %}
-      <a class="site-header__menu-link{% if page.url == item.href %} is-current{% endif %}" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- set current = page.url == item.href or (item.href != "/" and page.url and page.url.startsWith(item.href)) %}
+      <a class="site-header__menu-link{% if current %} is-current{% endif %}" href="{{ item.href }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
       {{ button(cta.label, cta.href, "dark") }}
       </div>

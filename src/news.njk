@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+permalink: /news/
+title: News | Veranda Digital
+description: Announcements, press releases, and perspectives on the last-mile handoff from Veranda Digital Inc.
+pageClass: news
+sections:
+  - intro
+  - list
+---
+{% for section in sections %}
+{% include "sections/news/" + section + ".njk" %}
+{% endfor %}
+{%- set cta = partnerCta %}
+{% include "sections/home/get-started.njk" %}

@@ -6,7 +6,7 @@ export function initHeader(header) {
   // Mobile hamburger menu.
   const toggle = header.querySelector("[data-menu-toggle]");
   const menu = header.querySelector("[data-menu]");
-  const mobile = window.matchMedia("(max-width: 809px)");
+  const mobile = window.matchMedia("(max-width: 959px)");
   let open = false;
 
   function setMenu(next) {
