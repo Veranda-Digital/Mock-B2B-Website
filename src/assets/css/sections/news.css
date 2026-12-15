@@ -1,0 +1,125 @@
+/* Newsroom index: cream intro with the signal-green wash → cream story list
+   (green feature card + white tiles) */
+
+/* ---- Intro ---- */
+.news-intro {
+  padding: 180px 0 72px;
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(51, 209, 107, 0.14), transparent 70%),
+    var(--bg-page);
+}
+
+.news-intro__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.news-intro__title {
+  max-width: 880px;
+  color: var(--color-ink);
+}
+
+.news-intro__accent {
+  color: var(--color-green-900);
+}
+
+.news-intro__body {
+  max-width: 600px;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+/* ---- List ---- */
+.news-list {
+  padding: 0 0 80px;
+  background: var(--bg-page);
+}
+
+.news-list__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.news-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 8px 14px 8px 18px;
+  border: 1px solid rgba(35, 37, 44, 0.12);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
+}
+
+.news-filter__btn:hover {
+  border-color: rgba(35, 37, 44, 0.32);
+  transform: translateY(-1px);
+}
+
+.news-filter__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-coral-400);
+  transition: color 0.25s;
+}
+
+.news-filter__btn.is-active {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.news-filter__btn.is-active .news-filter__count {
+  color: var(--color-green-500);
+}
+
+.news-list__status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+@media (max-width: 1199px) {
+  .news-intro {
+    padding-bottom: 56px;
+  }
+
+}
+
+@media (max-width: 809px) {
+  .news-intro {
+    padding: 140px 0 44px;
+  }
+
+  .news-list {
+    padding-bottom: 56px;
+  }
+
+  .news-list__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

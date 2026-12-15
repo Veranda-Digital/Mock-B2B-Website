@@ -1,0 +1,451 @@
+/* News article: a forest-green hero card with the lead photo, then a single
+   reading column on cream. */
+
+/* ---- Hero ---- */
+/* A forest-green card in the style of the featured news card: the lead photo
+   fills the left of the card and dissolves into the green behind the title.
+   The fade only runs along the one edge that meets the text; every other edge
+   is the card's own rounded corner. */
+.article-hero {
+  padding: 120px 0 0;
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 0%, rgba(51, 209, 107, 0.12), transparent 70%),
+    var(--bg-page);
+}
+
+.article-hero__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 580px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(51, 209, 107, 0.16), transparent 70%),
+    linear-gradient(160deg, #1f5847 0%, var(--color-green-900) 45%, #12392e 100%);
+  color: var(--text-on-dark);
+  box-shadow: 0 30px 60px -36px rgba(10, 36, 29, 0.7);
+}
+
+.article-hero__media {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 58%;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 42%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.42) 73%, rgba(0, 0, 0, 0.16) 87%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 42%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.42) 73%, rgba(0, 0, 0, 0.16) 87%, transparent 100%);
+}
+
+.article-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 44%;
+  margin-left: auto;
+  padding: 64px 64px 64px 0;
+}
+
+.article-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 6px 16px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(247, 246, 241, 0.1);
+  color: var(--text-on-dark);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  transition: background-color 0.25s;
+}
+
+.article-hero__back:hover {
+  background: rgba(247, 246, 241, 0.18);
+}
+
+.article-hero__back-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-green-500);
+  color: var(--color-ink);
+  transform: scaleX(-1);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.article-hero__back:hover .article-hero__back-icon {
+  transform: scaleX(-1) translateX(2px);
+}
+
+.article-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+}
+
+.article-hero__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.article-hero__dateline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-green-100);
+}
+
+.article-hero__title {
+  color: var(--text-on-dark);
+}
+
+.article-hero__lede {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--color-cream) 86%, transparent);
+}
+
+/* ---- Body ---- */
+.article-body {
+  padding: 72px 0 96px;
+}
+
+.prose {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.prose > * + * {
+  margin-top: 1.3em;
+}
+
+.prose p {
+  font-size: 20px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: var(--color-text);
+}
+
+.prose h2 {
+  margin-top: 2.4em;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.prose h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-bottom: 18px;
+  border-radius: 3px;
+  background: var(--color-green-500);
+  box-shadow: var(--glow-green);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h2 + p {
+  margin-top: 0.9em;
+}
+
+/* Key figures get a signal-green highlighter mark. Ink on green-100 is about
+   14:1, well above the WCAG AA / AODA 4.5:1 minimum for body text. */
+.prose strong {
+  padding: 0.04em 0.28em;
+  border-radius: var(--radius-sm);
+  background: var(--color-green-100);
+  color: var(--color-ink);
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+
+.prose a {
+  color: var(--color-green-900);
+  text-decoration: underline;
+  text-decoration-color: var(--color-green-500);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background-color 0.2s;
+}
+
+.prose a:hover {
+  background: var(--color-green-100);
+}
+
+/* Lists: plain items with a signal-green marker. */
+.prose ul {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 20px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: var(--color-text);
+}
+
+.prose li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-green-500);
+  box-shadow: var(--glow-green);
+}
+
+/* Pull quote: an embossed green panel, wider than the text column. */
+.pull-quote {
+  position: relative;
+  margin: 2.6em -60px;
+  padding: 44px 48px 36px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(323deg, rgba(28, 81, 65, 0.9) 0%, rgba(28, 81, 65, 0.82) 45%, rgba(10, 36, 29, 0.94) 103%),
+    url("../../images/cta-banner.jpg") center / cover no-repeat;
+  color: var(--text-on-dark);
+}
+
+.pull-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: 8px;
+  left: 30px;
+  font-family: var(--font-sans);
+  font-size: 104px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-green-500);
+  opacity: 0.9;
+}
+
+.pull-quote p {
+  position: relative;
+  padding-top: 40px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--text-on-dark);
+}
+
+.pull-quote footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(247, 246, 241, 0.16);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pull-quote cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-green-500);
+}
+
+.pull-quote footer span {
+  color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+}
+
+.prose .pull-quote a {
+  margin-left: auto;
+  color: var(--color-cream);
+  text-decoration-color: var(--color-green-500);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.prose .pull-quote a:hover {
+  background: none;
+  color: var(--color-green-500);
+}
+
+/* Figures */
+.article-figure {
+  margin: 2.4em -60px;
+}
+
+.article-figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 50px -32px rgba(35, 37, 44, 0.5);
+}
+
+.article-figure figcaption {
+  margin-top: 14px;
+  padding-inline: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+/* Sign-off (open letters) */
+.prose .signoff {
+  margin-top: 2em;
+}
+
+.signoff img {
+  display: block;
+  width: 175px;
+  height: auto;
+  margin-left: -6px;
+}
+
+.prose .signoff p {
+  margin-top: 4px;
+}
+
+/* End of article */
+.article-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 920px;
+  margin: 64px auto 0;
+  padding-top: 28px;
+  border-top: 2px solid var(--color-green-500);
+}
+
+.article-end__date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+@media (max-width: 1199px) {
+  .article-hero__card {
+    min-height: 520px;
+  }
+
+  .article-hero__media {
+    width: 54%;
+  }
+
+  .article-hero__text {
+    width: 48%;
+    padding: 48px 44px 48px 0;
+  }
+}
+
+@media (max-width: 959px) {
+  /* Stacked: the photo fills the top of the card and fades down into the text. */
+  .article-hero__card {
+    display: block;
+    min-height: 0;
+  }
+
+  .article-hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 380px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 48%, rgba(0, 0, 0, 0.72) 62%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.16) 89%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 48%, rgba(0, 0, 0, 0.72) 62%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.16) 89%, transparent 100%);
+  }
+
+  .article-hero__text {
+    width: auto;
+    margin: -48px 0 0;
+    padding: 0 40px 44px;
+  }
+}
+
+@media (max-width: 809px) {
+  .article-hero {
+    padding-top: 92px;
+  }
+
+  .article-hero__media {
+    height: 300px;
+  }
+
+  .article-hero__text {
+    margin-top: -36px;
+    padding: 0 24px 32px;
+  }
+
+  .article-body {
+    padding: 48px 0 64px;
+  }
+
+  .prose p {
+    font-size: 17px;
+  }
+
+  .prose h2 {
+    font-size: 26px;
+  }
+
+  .pull-quote,
+  .article-figure {
+    margin-inline: 0;
+  }
+
+  .pull-quote {
+    padding: 40px 24px 28px;
+  }
+
+  .pull-quote::before {
+    left: 20px;
+  }
+
+  .pull-quote p {
+    font-size: 23px;
+  }
+
+  .prose .pull-quote a {
+    margin-left: 0;
+  }
+}

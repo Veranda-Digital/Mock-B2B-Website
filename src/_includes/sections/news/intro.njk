@@ -1,0 +1,9 @@
+{% from "components/section-heading.njk" import eyebrow %}
+{%- set s = newsroom.intro -%}
+<section class="news-intro" id="hero">
+  <div class="container news-intro__inner">
+    {{ eyebrow(s.eyebrow, "green") }}
+    <h1 class="news-intro__title" data-reveal>{{ s.titleLead }} <span class="news-intro__accent">{{ s.titleAccent }}</span></h1>
+    <p class="news-intro__body" data-reveal>{{ s.body }}</p>
+  </div>
+</section>

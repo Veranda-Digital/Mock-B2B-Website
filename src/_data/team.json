@@ -113,23 +113,5 @@
         ]
       }
     ]
-  },
-  "cta": {
-    "id": "get-started",
-    "title": "Open to discussions and partnerships.",
-    "body": "Whether you're exploring a pilot, a strategic partnership, or just want to learn more about what we're building, we'd love to hear from you.",
-    "buttons": [
-      {
-        "label": "contact@getveranda.com",
-        "href": "mailto:contact@getveranda.com",
-        "variant": "primary"
-      },
-      {
-        "label": "Work With Us",
-        "href": "/work-with-us/",
-        "variant": "light"
-      }
-    ],
-    "background": "/assets/images/cta-banner.jpg"
   }
 }

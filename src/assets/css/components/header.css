@@ -76,7 +76,7 @@
   display: none;
 }
 
-@media (max-width: 809px) {
+@media (max-width: 959px) {
   /* The bar keeps just the logo and the hamburger; the links and the
      evaluation-kit button live in the menu. */
   .site-header__link,

@@ -1,0 +1,16 @@
+{
+  "intro": {
+    "eyebrow": "Newsroom",
+    "titleLead": "News and press from",
+    "titleAccent": "Veranda Digital.",
+    "body": "Announcements, press releases, and perspectives on the last-mile handoff from the team building the Veranda platform."
+  },
+  "allLabel": "All",
+  "readMore": "Read story",
+  "typeColors": {
+    "Press Release": "green",
+    "Article": "pink"
+  },
+  "defaultColor": "yellow",
+  "backLabel": "All news"
+}

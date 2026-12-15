@@ -15,12 +15,16 @@ src/
   index.njk                     Homepage — lists its sections in order (front matter)
   work-with-us.njk              Work With Us page (/work-with-us/)
   eval-kit.njk                  Evaluation Kit page (/eval-kit/)
+  news.njk                      Newsroom index (/news/) — intro, filterable story grid, CTA
+  news/*.md                     One Markdown file per story (/news/<slug>/)
   _data/
     site.json                   Site name, SEO, shared links, form action
     navigation.json             Header links + floating section-nav items for the homepage
     home/<section>.json         Copy + images for each homepage section
     workWithUs.json             Copy for the Work With Us page
     evaluation.json             Copy for the Evaluation Kit page
+    newsroom.json               Newsroom page copy, story type colours, "keep reading" labels
+    partnerCta.json             The closing "Open to discussions and partnerships." banner (Team + News pages)
   _includes/
     layouts/base.njk            HTML shell
     partials/                   head, header, footer, section-nav
@@ -39,6 +43,14 @@ src/
 ```
 
 ## Common edits
+
+- **Add a news story:** create `src/news/<slug>.md` with front matter (`title`, `newsType`
+  — `Press Release` or `Article` —, `date` as `YYYY-MM-DD`, `description`, `heroImage`, optional
+  `imagePosition` and `dateline`) and write the body in Markdown. `##` headings, lists, and links are
+  styled automatically. For a pull quote use
+  `<blockquote class="pull-quote"><p>…</p><footer><cite>Name</cite><span>Role</span></footer></blockquote>`;
+  for an image use `<figure class="article-figure"><img …><figcaption>…</figcaption></figure>`.
+  Add `status: pending` (or `draft: true`) to keep a story out of the built site. Put images in `src/assets/images/news/`.
 
 - **Change copy or images:** edit the matching file in `src/_data/home/`.
 - **Reorder / remove a homepage section:** edit the `sections` list in `src/index.njk`.
